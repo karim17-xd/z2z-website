@@ -19,8 +19,8 @@ export const SITE_CONFIG = {
   closingStatement: "LESS SCROLLING. MORE LIVING.",
   description:
     "Z2Z is an independent digital media organization created by Gen Z, for Gen Z — unpacking the internet, technology, culture, and real life without the bullshit.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://z2z.example.com",
-  contactEmailPlaceholder: "editorial@[z2z-domain-placeholder]",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://z2z.site",
+  contactEmailPlaceholder: "editorial@z2z.site",
   sampleDisclaimer:
     "Editorial preview build: articles below are original Z2Z concept pieces demonstrating format, voice, and bilingual layout.",
 } as const;
