@@ -52,21 +52,45 @@ export const metadata: Metadata = {
     default: `${SITE_CONFIG.fullName} | ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description: SITE_CONFIG.description,
+  description:
+    "Z2Z — Gen Z with Gen Z. Independent bilingual (English & Arabic) digital culture magazine exploring the internet, AI, attention economy, and real life. منصة إعلامية رقمية من جيل Z لجيل Z عن الإنترنت والتكنولوجيا وثقافة الجيل.",
   keywords: [
     "Z2Z",
+    "z2z.site",
     "Gen Z",
-    "digital culture",
-    "internet magazine",
+    "Gen Z digital media",
+    "internet culture magazine",
+    "attention economy",
     "critical thinking",
-    "technology",
-    "Arabic English media",
+    "AI and Gen Z",
+    "جيل Z",
+    "ثقافة الإنترنت",
+    "مجلة رقمية",
+    "اقتصاد الانتباه",
+    "التكنولوجيا والحياة",
+    "مقالات شبابية",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.fullName,
     title: `${SITE_CONFIG.fullName} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
+    description:
+      "Independent bilingual digital media by Gen Z, for Gen Z — unpacking the internet, technology, and real life. منصة إعلامية رقمية من جيل Z لجيل Z.",
     locale: "en_US",
     alternateLocale: ["ar_EG"],
   },
@@ -88,12 +112,38 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_CONFIG.url}/#organization`,
+        name: SITE_CONFIG.fullName,
+        alternateName: ["Z2Z", "زد تو زد", "Gen Z with Gen Z"],
+        url: SITE_CONFIG.url,
+        description: SITE_CONFIG.description,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.url}/#website`,
+        url: SITE_CONFIG.url,
+        name: SITE_CONFIG.fullName,
+        inLanguage: ["en", "ar"],
+        publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
+      },
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${alexandria.variable} ${ibmPlexArabic.variable}`}
     >
       <body className="min-h-screen bg-ink text-paper antialiased selection:bg-lime selection:text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-lime focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-ink"

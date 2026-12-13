@@ -5,9 +5,12 @@ import { MagazineArchiveClient } from "@/components/articles/MagazineArchiveClie
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Magazine",
+  title: "Magazine | المجلة",
   description:
-    "Explore Z2Z's bilingual editorial archive: deep dives, hot takes, real-life essays, tech decoded, and internet culture.",
+    "Explore Z2Z's bilingual editorial archive: internet deep dives, hot takes, real-life Gen Z essays, AI & tech decoded. أرشيف مقالات Z2Z عن الإنترنت والتكنولوجيا وثقافة جيل Z.",
+  alternates: {
+    canonical: "/magazine",
+  },
 };
 
 export default function MagazinePage() {

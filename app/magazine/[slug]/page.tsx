@@ -32,9 +32,14 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    keywords: article.tags,
+    alternates: {
+      canonical: `/magazine/${article.slug}`,
+    },
     openGraph: {
       title: article.title,
       description: article.excerpt,
+      url: `${SITE_CONFIG.url}/magazine/${article.slug}`,
       type: "article",
       publishedTime: article.publishedAt,
       authors: [article.author.name],
@@ -58,19 +63,44 @@ export default async function ArticleDetailPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.excerpt,
-    datePublished: article.publishedAt,
-    inLanguage: article.lang === "ar" ? "ar" : "en",
-    author: {
-      "@type": "Organization",
-      name: article.author.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.fullName,
-    },
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: article.publishedAt,
+        inLanguage: article.lang === "ar" ? "ar" : "en",
+        mainEntityOfPage: `${SITE_CONFIG.url}/magazine/${article.slug}`,
+        keywords: article.tags.join(", "),
+        author: {
+          "@type": "Organization",
+          name: article.author.name,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: SITE_CONFIG.fullName,
+          url: SITE_CONFIG.url,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Z2Z", item: SITE_CONFIG.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Magazine",
+            item: `${SITE_CONFIG.url}/magazine`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.title,
+            item: `${SITE_CONFIG.url}/magazine/${article.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

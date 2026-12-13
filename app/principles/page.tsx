@@ -5,9 +5,12 @@ import { EDITORIAL_PRINCIPLES } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Editorial Principles",
+  title: "Editorial Principles | المبادئ التحريرية",
   description:
-    "How Z2Z thinks, researches, argues, and publishes: Unfiltered, Evidence-Based, Devil's Advocate, Open Perspectives, and No Bullshit.",
+    "How Z2Z thinks, researches, argues, and publishes: Unfiltered, Evidence-Based, Devil's Advocate, Open Perspectives, and No Bullshit. المبادئ التحريرية لمنصة Z2Z.",
+  alternates: {
+    canonical: "/principles",
+  },
 };
 
 export default function PrinciplesPage() {

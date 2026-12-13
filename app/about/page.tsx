@@ -5,9 +5,12 @@ import { AboutPrismWrapper } from "@/components/editorial/AboutPrismWrapper";
 import { CATEGORIES } from "@/content/categories/categories";
 
 export const metadata: Metadata = {
-  title: "About Z2Z",
+  title: "About Z2Z | عن Z2Z",
   description:
-    "We're not here to tell you what to think. We're here to make you think again. Learn what Z2Z is, why it exists, and who it's built for.",
+    "We're not here to tell you what to think. We're here to make you think again. Learn what Z2Z is, why it exists, and who it's built for. تعرف على منصة Z2Z من جيل Z لجيل Z.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const PERSONALITIES = [
