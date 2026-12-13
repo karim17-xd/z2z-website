@@ -121,6 +121,7 @@ export default function RootLayout({
         name: SITE_CONFIG.fullName,
         alternateName: ["Z2Z", "زد تو زد", "Gen Z with Gen Z"],
         url: SITE_CONFIG.url,
+        logo: `${SITE_CONFIG.url}/icon.png`,
         description: SITE_CONFIG.description,
       },
       {
